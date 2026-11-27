@@ -566,15 +566,15 @@ function getFrameDescriptor(si, sc, localT, globalT, totalDur) {
       const base = [
         { p: 0, cells: [[2,0],[3,0],[3,1],[4,0]] },
         { p: 1, cells: [[0,0],[1,0],[1,1],[1,2],[2,2]] },
-        { p: 3, cells: [[0,3],[1,3],[2,3],[2,4]] },
+        { p: 3, cells: [[0,3],[0,4],[1,3],[2,3],[2,4]] },
         { p: 3, cells: [[5,0],[5,1],[5,2],[6,2]] },
         { p: 1, cells: [[5,5],[6,3],[6,4],[6,5]] },
         { p: 2, cells: [[0,6],[1,6],[2,6]] },
       ];
       const bad1 = [...base, { p: 0, cells: [[4,2],[4,3],[4,4]], label: "I3", drop: beat === 1 }];
-      const bad2 = [...base, { p: 0, cells: [[4,2],[4,3],[4,4]], label: "I3" }, { p: 2, cells: [[3,5],[4,5],[4,6],[5,6]], label: "L4", drop: beat === 2 }];
+      const bad2 = [...base, { p: 0, cells: [[4,2],[4,3],[4,4]], label: "I3" }, { p: 2, cells: [[3,5],[4,5],[4,6],[5,6]], label: "Z4", drop: beat === 2 }];
       const gd1  = [...base, { p: 0, cells: [[4,2],[4,3],[3,3],[3,4]], label: "Z4", drop: beat === 1 }];
-      const gd2  = [...base, { p: 0, cells: [[4,2],[4,3],[3,3],[3,4]], label: "Z4" }, { p: 2, cells: [[3,5],[4,5],[4,6],[5,6]], label: "L4", drop: beat === 2 }];
+      const gd2  = [...base, { p: 0, cells: [[4,2],[4,3],[3,3],[3,4]], label: "Z4" }, { p: 2, cells: [[3,5],[4,5],[4,6],[5,6]], label: "Z4", drop: beat === 2 }];
       const gd3  = [...gd2.map(x => ({ ...x, drop: false })), { p: 0, cells: [[2,5],[1,5],[1,4]], label: "V3", drop: beat === 3 }];
 
       const lp = beat === 0 ? base : (beat === 1 ? bad1 : bad2);
@@ -715,7 +715,7 @@ function getFrameDescriptor(si, sc, localT, globalT, totalDur) {
       ], beat + 2, 44));
 
       const base = [
-        { p: 0, cells: [[0,1],[1,1],[1,2],[2,1]] },
+        { p: 0, cells: [[0,0],[0,1],[1,1],[1,2],[2,1]] },
         { p: 2, cells: [[3,4],[3,5],[4,5],[5,5],[5,6]], label: "1ST" },
         { p: 2, cells: [[6,4],[7,4],[7,5],[7,6]] },
         { p: 3, cells: [[5,0],[5,1],[6,1],[7,1]], label: "4TH" },

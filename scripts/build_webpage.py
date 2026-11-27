@@ -87,14 +87,49 @@ def compute_legal_corners(rows, cols, pieces, player):
     return sorted([list(x) for x in corners])
 
 
+def canonical_signature(cells):
+    """Canonical rotation/reflection invariant signature of a polyomino."""
+    best = None
+    for flip in (0, 1):
+        for rot in range(4):
+            pts = []
+            for r, c in cells:
+                rr, cc = r, (-c if flip else c)
+                for _ in range(rot):
+                    rr, cc = cc, -rr
+                pts.append((rr, cc))
+            mr = min(p[0] for p in pts)
+            mc = min(p[1] for p in pts)
+            norm = tuple(sorted((r - mr, c - mc) for r, c in pts))
+            if best is None or norm < best:
+                best = norm
+    return best
+
+
+CANONICAL_BY_SIG = {canonical_signature(v): k for k, v in CANONICAL_PIECES.items()}
+
+
 def verify_board_frame(label, rows, cols, pieces):
-    """Verify every non-ghost piece is in bounds, non-overlapping, and has zero illegal own-edge touches."""
+    """Verify bounds, no overlaps, no illegal own-edge touches, valid polyominoes, zero duplicate pieces per player, and exact labels."""
     occupied = {}
     piece_sets = []
+    used_by_player = {0: set(), 1: set(), 2: set(), 3: set()}
+
     for idx, item in enumerate(pieces):
         if item.get("ghost"):
             continue
         p = item["p"]
+        sig = canonical_signature(item["cells"])
+        assert sig in CANONICAL_BY_SIG, f"{label}: piece #{idx} (p={p}) is not a valid Blokus polyomino: {item['cells']}"
+        pname = CANONICAL_BY_SIG[sig]
+        assert pname not in used_by_player[p], f"{label}: DUPLICATE piece '{pname}' for player {p} at piece #{idx}"
+        used_by_player[p].add(pname)
+
+        lbl = item.get("label", "")
+        clean_lbl = lbl.split(":")[-1] if ":" in lbl else lbl
+        if clean_lbl in CANONICAL_PIECES:
+            assert clean_lbl == pname, f"{label}: piece #{idx} labeled '{lbl}' but shape is '{pname}'"
+
         cset = set()
         for r, c in item["cells"]:
             assert 0 <= r < rows and 0 <= c < cols, f"{label}: ({r},{c}) out of bounds {rows}x{cols}"
@@ -164,15 +199,15 @@ def build_animated_storyboards(sample_game):
     r1_base = [
         {"p": 0, "cells": [[2,0],[3,0],[3,1],[4,0]]},
         {"p": 1, "cells": [[0,0],[1,0],[1,1],[1,2],[2,2]]},
-        {"p": 3, "cells": [[0,3],[1,3],[2,3],[2,4]]},
+        {"p": 3, "cells": [[0,3],[0,4],[1,3],[2,3],[2,4]]},
         {"p": 3, "cells": [[5,0],[5,1],[5,2],[6,2]]},
         {"p": 1, "cells": [[5,5],[6,3],[6,4],[6,5]]},
         {"p": 2, "cells": [[0,6],[1,6],[2,6]]},
     ]
     r1_bad_m1  = r1_base + [{"p": 0, "cells": [[4,2],[4,3],[4,4]], "label": "I3", "drop": True}]
-    r1_bad_m2  = [dict(x, drop=False) for x in r1_bad_m1] + [{"p": 2, "cells": [[3,5],[4,5],[4,6],[5,6]], "label": "L4", "drop": True}]
+    r1_bad_m2  = [dict(x, drop=False) for x in r1_bad_m1] + [{"p": 2, "cells": [[3,5],[4,5],[4,6],[5,6]], "label": "Z4", "drop": True}]
     r1_good_m1 = r1_base + [{"p": 0, "cells": [[4,2],[4,3],[3,3],[3,4]], "label": "Z4", "drop": True}]
-    r1_good_m2 = [dict(x, drop=False) for x in r1_good_m1] + [{"p": 2, "cells": [[3,5],[4,5],[4,6],[5,6]], "label": "L4", "drop": True}]
+    r1_good_m2 = [dict(x, drop=False) for x in r1_good_m1] + [{"p": 2, "cells": [[3,5],[4,5],[4,6],[5,6]], "label": "Z4", "drop": True}]
     r1_good_m3 = [dict(x, drop=False) for x in r1_good_m2] + [{"p": 0, "cells": [[2,5],[1,5],[1,4]], "label": "V3", "drop": True}]
 
     assert compute_legal_corners(7, 7, r1_bad_m2, 0) == [], "r1_bad_m2 must lock Blue out completely!"
@@ -198,7 +233,7 @@ def build_animated_storyboards(sample_game):
             },
             {
                 "pill": "3. Red Replies",
-                "caption": "Next turn, Red drops L4 into the gap. Left: Blue's lone corner is killed (0 left—locked out!). Right: Red only blocks one lane.",
+                "caption": "Next turn, Red drops Z4 into the gap. Left: Blue's lone corner is killed (0 left—locked out!). Right: Red only blocks one lane.",
                 "left":  {"pieces": r1_bad_m2,  "corners": [], "x": [[3,5]], "badge": "Locked Out (0)", "bkind": "bad"},
                 "right": {"pieces": r1_good_m2, "corners": [{"p": 0, "cells": compute_legal_corners(7,7,r1_good_m2,0)}], "x": [[4,5]], "badge": "2 Lanes Survive", "bkind": "good"},
             },
@@ -340,7 +375,7 @@ def build_animated_storyboards(sample_game):
     # RULE 5: Directly Cover Opponents' Corners — Hunt the Leader (-5.9% WR)
     # =========================================================================
     r5_base = [
-        {"p": 0, "cells": [[0,1],[1,1],[1,2],[2,1]]},
+        {"p": 0, "cells": [[0,0],[0,1],[1,1],[1,2],[2,1]]},
         {"p": 2, "cells": [[3,4],[3,5],[4,5],[5,5],[5,6]], "label": "1ST"},
         {"p": 2, "cells": [[6,4],[7,4],[7,5],[7,6]]},
         {"p": 3, "cells": [[5,0],[5,1],[6,1],[7,1]], "label": "4TH"},

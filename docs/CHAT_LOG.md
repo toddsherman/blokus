@@ -55,3 +55,11 @@ A structured chronological record of this conversation, capturing user requests,
   - Fixed white-on-white `<code>` pills inside the dark `.cheatsheet` card on `https://www.todd.sh/blokus` (warm gold `#DFB668` on translucent dark pills) and redeployed live.
   - Generated a 1920×1080 @ 30fps narrated explainer video (`video/blokus_optimal_strategy.mp4`, 3:04, 6.9 MB) with neural voiceover (`en-US-AndrewNeural`), synced subtitles, and animated warm-palette Blokus visuals covering every rule, the `W → F → X → U` opener, the `O4` stranding trap, leader-hunting, and the `+20` endgame finish.
 - **Actions**: Authored `scripts/generate_voiceover.py` and `scripts/render_video.mjs`, visually inspected 6 rendered frames across the MP4, fixed a minor title/card spacing touch on Scene 7 and legend spacing on Scene 1, logged `DEC-010`, and embedded the 1080p video (`blokus-strategy.mp4` + WebP poster) at the top of `https://www.todd.sh/blokus`.
+
+### Turn 6 — Duplicate-Piece Audit & Strict Verification
+- **User Request**: Double-check all visual examples for duplicate pieces.
+- **Actions**:
+  - Audited every example board in `scripts/build_webpage.py` and `scripts/render_video.mjs` against all 21 canonical polyominoes.
+  - Found and fixed two duplicate-piece setups plus one label mismatch: in Rule 1 (Cut-Off Check), changed Green's upper `L4` to `U` (`[[0,3],[0,4],[1,3],[2,3],[2,4]]`) and fixed Red's reply label `L4 → Z4`; in Rule 5 (Hunt the Leader), changed Blue's starting `T4` to `F` (`[[0,0],[0,1],[1,1],[1,2],[2,1]]`).
+  - Upgraded `verify_board_frame()` permanently to assert valid polyominoes, zero duplicate pieces per player, exact shape labels, and legal Blokus placement across all 41 animated frames.
+  - Rebuilt `/blokus`, re-rendered the 1080p video, verified `next build`, and pushed both `toddsherman/todd.sh` and `toddsherman/blokus`.
