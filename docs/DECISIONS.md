@@ -55,5 +55,11 @@ Tracks all confirmed project decisions, rationale, and superseding changes.
 - **Decision**:
   - Publish this project as a new public GitHub repository (`https://github.com/toddsherman/blokus`).
   - Publish a self-contained interactive visual explainer under `todd.sh/public/blokus/index.html` (auto-routed to `https://www.todd.sh/blokus` via `next.config.ts`) plus an editorial 16:10 WebP homepage card (`public/project-previews/blokus-palette.webp`) listed in `todd.sh/app/projects.ts`.
-  - Generate all 8 rule visuals programmatically in `scripts/build_webpage.py` as authentic beveled-tile Blokus SVG boards with automated legality verification, paired with an interactive 20×20 Canvas replay of real simulated `+20` game `Seed #1309`.
+  - Generate all 8 rule visuals programmatically in `scripts/build_webpage.py` as authentic beveled-tile Blokus boards with automated legality verification, paired with an interactive 20×20 Canvas replay of real simulated `+20` game `Seed #1309`.
 - **Rationale**: Matches `todd.sh`'s exact editorial design system (`docs/project-page-design-system.md` & `docs/thumbnail-art-direction.md`) while keeping every rule diagram visually faithful to physical Blokus and guaranteed 100% rules-legal.
+
+## DEC-009: Animated Step-by-Step Rule Progressions & Warm-Harmonized Blokus Palette
+- **Date**: 2026-11-26
+- **Status**: Confirmed & Executed (per user request)
+- **Decision**: Upgraded all 8 rule visuals to interactive, auto-playing step-by-step Retina Canvas animations (41 programmatically legality-verified frames total) with tactile piece drop-in physics, pulsing diagonal corner diamonds (`◆`), cut-off `✕` animations, clickable step pills, Play/Pause/Prev/Next controls, and `prefers-reduced-motion` support. Harmonized all board surfaces (`#FAF8F3`, `#F7F4ED`, `#E6E0D3`) and 4-player Blokus tiles (`#31566B` Deep Blue, `#C4943D` Warm Ochre, `#B64832` Signal Red, `#466E53` Warm Sage Green) directly into `todd.sh`'s warm Paper palette.
+- **Rationale**: Makes the causal progression of each rule (setup → move → opponent reply / corner count shift → payoff) effortless to follow while keeping the entire page visually cohesive and cutting page size from 714 KB to 162 KB.

@@ -42,3 +42,10 @@ A structured chronological record of this conversation, capturing user requests,
   - Built `scripts/build_webpage.py` to generate a self-contained editorial webpage (`web/index.html` and `todd.sh/public/blokus/index.html`) featuring authentic recessed-grid, beveled translucent-tile Blokus SVG visuals for all 8 rules (100% programmatically verified legal), an interactive 21-piece stranding & deployment map, Grand League / Ablation / Phase Heatmap / Seat-Order charts, and a table-side cheat sheet.
   - Generated the unified editorial 16:10 homepage thumbnail (`todd.sh/public/project-previews/blokus-palette.webp`, 1586×992) and added Blokus to `todd.sh/app/projects.ts`.
   - Verified `npm run build` in `todd.sh`, created & pushed public repo `https://github.com/toddsherman/blokus`, and pushed `todd.sh` to deploy `https://www.todd.sh/blokus`.
+
+### Turn 4 — Animated Step-by-Step Rule Visuals & Warm Palette Refinement
+- **User Request**: Animate the rules to show the progression of placing pieces so they are easy to follow, while preserving the warm editorial color palette of the page.
+- **Actions**:
+  - Harmonized card surfaces (`#FAF8F3`), molded board wells (`#E6E0D3` / `#F7F4ED`), and all four Blokus tile pigments (`#31566B` Deep Blue, `#C4943D` Warm Ochre, `#B64832` Signal Red, `#466E53` Sage Green) directly with `todd.sh`'s warm Paper foundation palette.
+  - Replaced static rule SVGs with 8 synchronized step-by-step Retina Canvas animations (41 frames total, 100% programmatically verified legal under standard Blokus rules) with tactile drop-in tile physics, pulsing corner diamonds, live step captions, step pills, Play/Pause/Prev/Next controls, and scroll-triggered playback.
+  - Reduced self-contained page size from 714 KB to 162 KB, verified `next build`, and pushed updates to both `toddsherman/blokus` and `toddsherman/todd.sh`.
