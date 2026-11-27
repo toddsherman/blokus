@@ -903,9 +903,14 @@ def main():
   code {{
     font-family: var(--mono); font-size: 0.86em;
     background: var(--paper-deep); padding: 1px 5px; border-radius: 3px;
-    border: 1px solid var(--line);
+    border: 1px solid var(--line); color: var(--ink);
   }}
   .band-deep code {{ background: var(--paper); }}
+  .cheatsheet code, .piece-detail code {{
+    background: rgba(244,241,234,0.14);
+    color: #DFB668;
+    border-color: rgba(244,241,234,0.28);
+  }}
 
   /* Hero */
   .hero {{ padding-top: 2.8rem; padding-bottom: 3rem; }}
