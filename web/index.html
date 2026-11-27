@@ -126,7 +126,27 @@
   /* Hero */
   .hero { padding-top: 2.8rem; padding-bottom: 3rem; }
   .hero-actions {
-    display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 2rem;
+    display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 1.8rem;
+  }
+  .video-card {
+    background: var(--paper-soft); border: 1px solid var(--line);
+    border-radius: 8px; padding: 14px 14px 12px; margin: 0 0 1.8rem;
+  }
+  .video-head {
+    display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+    gap: 8px; margin-bottom: 10px; padding: 0 2px;
+  }
+  .video-title {
+    font: 700 12px/1.2 var(--sans); letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--ink);
+  }
+  .video-meta {
+    font: 400 12px/1.2 var(--mono); color: var(--stone);
+  }
+  .video-player {
+    width: 100%; aspect-ratio: 16 / 9; display: block;
+    border-radius: 5px; border: 1px solid var(--line);
+    background: #1D1C19;
   }
   .btn {
     display: inline-flex; align-items: center; gap: 7px;
@@ -435,8 +455,19 @@
     <p class="lede">We built a verified bitboard C++17 Blokus simulator, pitted twelve human playstyles against each other, evolved phase-aware strategies across <strong>2,485,800 four-player games</strong>, and distilled the results into eight animated rules you can follow at the table.</p>
 
     <div class="hero-actions">
-      <a class="btn btn-primary" href="#rules">Watch the 8 Animated Rules &darr;</a>
+      <a class="btn btn-primary" href="#rules">Jump to the 8 Animated Rules &darr;</a>
       <a class="btn btn-secondary" href="https://github.com/toddsherman/blokus" target="_blank" rel="noopener">View Code &amp; Data on GitHub &#8599;&#xFE0E;</a>
+    </div>
+
+    <div class="video-card" id="video-guide">
+      <div class="video-head">
+        <span class="video-title">Narrated Strategy Walkthrough &middot; Openers &amp; Core Rules</span>
+        <span class="video-meta">3:04 &middot; 1080p HD with voiceover &amp; captions</span>
+      </div>
+      <video class="video-player" controls playsinline preload="metadata" poster="video-poster.webp">
+        <source src="blokus-strategy.mp4" type="video/mp4">
+        Your browser does not support embedded MP4 video. <a href="blokus-strategy.mp4">Download the video</a>.
+      </video>
     </div>
 
     <div class="kpi-grid">
