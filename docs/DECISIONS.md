@@ -63,3 +63,9 @@ Tracks all confirmed project decisions, rationale, and superseding changes.
 - **Status**: Confirmed & Executed (per user request)
 - **Decision**: Upgraded all 8 rule visuals to interactive, auto-playing step-by-step Retina Canvas animations (41 programmatically legality-verified frames total) with tactile piece drop-in physics, pulsing diagonal corner diamonds (`◆`), cut-off `✕` animations, clickable step pills, Play/Pause/Prev/Next controls, and `prefers-reduced-motion` support. Harmonized all board surfaces (`#FAF8F3`, `#F7F4ED`, `#E6E0D3`) and 4-player Blokus tiles (`#31566B` Deep Blue, `#C4943D` Warm Ochre, `#B64832` Signal Red, `#466E53` Warm Sage Green) directly into `todd.sh`'s warm Paper palette.
 - **Rationale**: Makes the causal progression of each rule (setup → move → opponent reply / corner count shift → payoff) effortless to follow while keeping the entire page visually cohesive and cutting page size from 714 KB to 162 KB.
+
+## DEC-010: Narrated 1080p Blokus Strategy Explainer Video
+- **Date**: 2026-11-26
+- **Status**: Confirmed & Executed (per user request)
+- **Decision**: Built a reproducible 1920×1080 @ 30fps narrated MP4 explainer (`video/blokus_optimal_strategy.mp4`, ~3:04, 6.9 MB) using `edge-tts` (`en-US-AndrewNeural`) voiceover (`scripts/generate_voiceover.py`) synchronized to programmatic SVG→RGB24 board animations (`scripts/render_video.mjs`) piped into `ffmpeg` H.264/AAC.
+- **Rationale**: Programmatic rendering guarantees 100% Blokus-legal polyomino shapes, crisp editorial typography, exact warm-palette visual alignment, and tight audio-to-animation sync (avoiding the shape/grid hallucinations of raw generative video models).

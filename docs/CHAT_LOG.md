@@ -49,3 +49,9 @@ A structured chronological record of this conversation, capturing user requests,
   - Harmonized card surfaces (`#FAF8F3`), molded board wells (`#E6E0D3` / `#F7F4ED`), and all four Blokus tile pigments (`#31566B` Deep Blue, `#C4943D` Warm Ochre, `#B64832` Signal Red, `#466E53` Sage Green) directly with `todd.sh`'s warm Paper foundation palette.
   - Replaced static rule SVGs with 8 synchronized step-by-step Retina Canvas animations (41 frames total, 100% programmatically verified legal under standard Blokus rules) with tactile drop-in tile physics, pulsing corner diamonds, live step captions, step pills, Play/Pause/Prev/Next controls, and scroll-triggered playback.
   - Reduced self-contained page size from 714 KB to 162 KB, verified `next build`, and pushed updates to both `toddsherman/blokus` and `toddsherman/todd.sh`.
+
+### Turn 5 — Dark Cheat-Sheet Contrast Fix & 1080p Narrated Strategy Video
+- **User Requests**:
+  - Fixed white-on-white `<code>` pills inside the dark `.cheatsheet` card on `https://www.todd.sh/blokus` (warm gold `#DFB668` on translucent dark pills) and redeployed live.
+  - Generated a 1920×1080 @ 30fps narrated explainer video (`video/blokus_optimal_strategy.mp4`, 3:04, 6.9 MB) with neural voiceover (`en-US-AndrewNeural`), synced subtitles, and animated warm-palette Blokus visuals covering every rule, the `W → F → X → U` opener, the `O4` stranding trap, leader-hunting, and the `+20` endgame finish.
+- **Actions**: Authored `scripts/generate_voiceover.py` and `scripts/render_video.mjs`, visually inspected 6 rendered frames across the MP4, fixed a minor title/card spacing touch on Scene 7 and legend spacing on Scene 1, and logged `DEC-010`.
