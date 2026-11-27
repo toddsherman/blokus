@@ -1,0 +1,14 @@
+feature,opening,midgame,endgame
+piece_size,2.358788,2.282677,5.804505
+save_monomino,-0.592142,-6.729940,-4.721474
+awkwardness,-2.113726,0.864709,-1.760823
+own_corners_gained,1.758572,1.718492,2.644333
+own_corners_lost,-0.076493,-1.345607,-0.112195
+open_corner_quality,0.449955,-0.131742,1.178016
+opp_corners_blocked,0.573814,1.337455,3.413284
+leader_corners_blocked,-0.035102,0.379263,4.410188
+opp_corner_choke,0.745171,0.504886,0.321383
+center_proximity,6.922336,1.817232,0.290637
+reach_outward,5.984127,6.047991,-0.644352
+wall_contact,-0.877041,1.157400,0.900753
+opp_edge_contact,0.966065,0.748805,0.086840
